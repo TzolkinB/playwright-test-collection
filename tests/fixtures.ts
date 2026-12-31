@@ -5,15 +5,13 @@ export const test = base.extend<{ checkersPage: void }>({
     async ({ page }, use) => {
       const startTime = Date.now()
 
-      await page.goto('https://www.gamesforthebrain.com/game/checkers/', {})
+      // Block third-party ads and analytics, which can delay the page's load event
+      await page.route(
+        (url) => !url.hostname.endsWith('gamesforthebrain.com'),
+        (route) => route.abort(),
+      )
 
-      // Remove ad iframe immediately
-      // const adIframe = page.locator('iframe[src*="ad"]')
-      // await adIframe
-      //   .evaluate((node) => node.remove())
-      //   .catch((error) => {
-      //     console.error('An error occured:', error.message)
-      //   })
+      await page.goto('https://www.gamesforthebrain.com/game/checkers/')
 
       await expect(page).toHaveURL(/checkers/)
 

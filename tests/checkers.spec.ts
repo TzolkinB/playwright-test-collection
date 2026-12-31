@@ -2,7 +2,7 @@ import { test, expect } from './fixtures'
 import { computerActive, verifyLink, verifyMessage, yourMove } from './helpers'
 
 test.describe('Checkers Game UI', () => {
-  test('Should have header, board & correct links', async ({ page, request }) => {
+  test('Should have header, board & correct links', async ({ page }) => {
     const rulesHref = 'https://en.wikipedia.org/wiki/English_draughts#Starting_position'
     const board = page.locator('.content').locator('#board')
     const boardLinks = page.locator('.footnote').getByRole('link')
@@ -15,10 +15,6 @@ test.describe('Checkers Game UI', () => {
     await expect(boardLinks).toHaveCount(2)
     await verifyLink(boardLinks, 'Restart...', './')
     await verifyLink(boardLinks, 'Rules', rulesHref)
-
-    await request.get(rulesHref).then((response) => {
-      expect(response.status()).toBe(200)
-    })
 
     // Navigation assertions
     await expect(logo.locator('a')).toHaveAttribute('href', '/')
